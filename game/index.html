@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>AEGIS TEMPEST — Arctic Fjord Aurora</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #8fa3c8; }
+  #webgl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #hud { position: fixed; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="webgl" width="1280" height="720" aria-label="AEGIS TEMPEST: pick an aircraft, fly four sorties through an Arctic fjord, manage fuel, damage and ice, land the strips"></canvas>
+<canvas id="hud" width="1280" height="720"></canvas>
+<script type="module" src="./src/AegisMain.js"></script>
+</body>
+</html>
