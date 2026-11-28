@@ -440,4 +440,14 @@ export function updateScene(view, aircraft, world, dt, time, snap) {
   } else {
     camera.lookAt(aircraft.x + _fwd.x * 24, aircraft.y - 1, aircraft.z + _fwd.z * 24);
   }
+  // Camera shake (live play only): a damaged airframe shudders and a
+  // stalled aircraft buffets. Staged screenshots (snap) stay deterministic.
+  if (!snap && !aircraft.landed) {
+    const shake = aircraft.damage >= 30 ? 0.5 : (aircraft.stalled ? 0.35 : 0);
+    if (shake > 0) {
+      camera.position.x += (Math.random() - 0.5) * shake;
+      camera.position.y += (Math.random() - 0.5) * shake;
+      camera.position.z += (Math.random() - 0.5) * shake;
+    }
+  }
 }
